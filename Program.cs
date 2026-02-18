@@ -1,0 +1,83 @@
+﻿namespace SealedClass
+{
+    interface IEmployee
+    {
+        //Properties
+        public int Id { get; set; }
+        public string FirstName { get; set; }
+        public string LastName { get; set; }
+
+        //Methods
+        public string Fullname();
+        public double Pay();
+    }
+    class Employee : IEmployee
+    {
+        public int Id { get; set; }
+        public string FirstName { get; set; }
+        public string LastName { get; set; }
+
+        public Employee()
+        {
+            Id = 0;
+            FirstName = string.Empty;
+            LastName = string.Empty;
+        }
+        public Employee(int id, string firstName, string lastName)
+        {
+            Id = id;
+            FirstName = firstName;
+            LastName = lastName;
+        }
+
+        public string Fullname()
+        {
+            return FirstName + " " + LastName;
+        }
+        public virtual double Pay()
+        {
+            double salary;
+            Console.WriteLine($"What is {this.Fullname()}'s weekly salary?");
+            salary = double.Parse(Console.ReadLine());
+            return salary;
+        }
+
+    }
+
+    sealed class Executive : Employee
+    {
+        public string Title { get; set; }
+        public double Salary { get; set; }
+        public Executive()
+            : base()
+        {
+            Title = "";
+            Salary = 0;
+        }
+        public Executive(int Id, string FirstName, string LastName, string Title, double Salary)
+            : base(Id, FirstName, LastName)
+        {
+            this.Title = Title;
+            this.Salary = Salary;
+        }
+
+        public override double Pay()
+        {
+            double salary;
+            Console.WriteLine($"Enter {this.Fullname}'s weekly salary: ");
+            salary = double.Parse(Console.ReadLine());
+            return salary;
+        }
+    }
+
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            Employee companyEmployee = new Employee(07, "John", "Doe");
+            Executive companyExecutive = new Executive(11, "Jane", "Doe", "Hiring Manager", 64000);
+            Console.WriteLine($"===Employee Information===\nName: {companyEmployee.Fullname()}\nEmployee ID: {companyEmployee.Id}\n");
+            Console.WriteLine($"===Executive Information===\nName: {companyExecutive.Fullname()}\nEmployee ID: {companyExecutive.Id}\nTitle: {companyExecutive.Title}\nSalary: {companyExecutive.Salary}\n");
+        }
+    }
+}
